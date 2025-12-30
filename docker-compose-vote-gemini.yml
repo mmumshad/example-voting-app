@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  vote:
+    image: dockersamples/examplevotingapp_vote
+    ports:
+      - "5001:80"
+    networks:
+      - front-tier
+      - back-tier
+
+  result:
+    image: dockersamples/examplevotingapp_result
+    ports:
+      - "5002:80"
+    networks:
+      - front-tier
+      - back-tier
+
+  worker:
+    image: dockersamples/examplevotingapp_worker
+    networks:
+      - back-tier
+
+  redis:
+    image: redis:alpine
+    networks:
+      - back-tier
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "password"
+    networks:
+      - back-tier
+
+networks:
+  front-tier:
+  back-tier:
